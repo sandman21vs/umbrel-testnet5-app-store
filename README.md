@@ -1,0 +1,58 @@
+# Testnet5 App Store for Umbrel
+
+Run a Bitcoin **Testnet5** node and solo mine on it from your Umbrel, next to your regular Bitcoin apps.
+
+Testnet5 is the test network proposed in [BIP 95](https://github.com/bitcoin/bips/blob/master/bip-0095.md). Its first block
+was mined on 14 November 2026.
+
+> **Experimental.** BIP 95 is still a draft and Bitcoin Core has not merged Testnet5 support, so these apps run software
+> built from open pull requests. Network parameters can still change, which would require reinstalling. Testnet5 coins
+> have no value.
+
+## Apps
+
+| App | What it does |
+|---|---|
+| **Bitcoin Testnet5** | Bitcoin Core on Testnet5, built from [bitcoin/bitcoin#35861](https://github.com/bitcoin/bitcoin/pull/35861). Shows sync status and RPC connection details. |
+| **Public Pool Testnet5** | Solo mining pool for your own node, with the coinbase changes [BIP 54](https://github.com/bitcoin/bips/blob/master/bip-0054.md) requires on Testnet5. |
+
+## Install
+
+1. In umbrelOS, open the **App Store**, click the **⋯** menu in the top right, and choose **Community App Stores**.
+2. Paste `https://github.com/sandman21vs/umbrel-testnet5-app-store` and click **Add**.
+3. Open the **Testnet5** store and install **Bitcoin Testnet5**. Wait until its page says **Synced**; the chain is small, so this takes minutes.
+4. Install **Public Pool Testnet5**.
+
+## Mine
+
+Point your miner at your Umbrel:
+
+| Setting | Value |
+|---|---|
+| Stratum host | `umbrel.local` (or your Umbrel's IP address) |
+| Stratum port | `2028` |
+| Stratum user | a Testnet5 address, which starts with `tb1` |
+| Password | anything |
+
+A block reward can be spent only after 100 more blocks are mined on top of it.
+
+## Wallet
+
+Testnet5 uses the same address format as the older testnets, but a wallet has to know the network to connect to it.
+[This Sparrow fork](https://github.com/sandman21vs/sparrow/tree/testnet5) adds Testnet5: start it with `-n testnet5`
+and, under **Settings > Server > Bitcoin Core**, enter the host, port 18352, user and password shown on the
+**Bitcoin Testnet5** app page.
+
+## Ports
+
+| Port | Used for |
+|---|---|
+| 18352 | Bitcoin Core RPC |
+| 18353 | Bitcoin Core P2P |
+| 2028 | Stratum (mining) |
+
+## Sources
+
+- Bitcoin Core: [sandman21vs/bitcoin, branch testnet5](https://github.com/sandman21vs/bitcoin/tree/testnet5), the unmodified pull request commit
+- Public Pool: [sandman21vs/public-pool, branch testnet5](https://github.com/sandman21vs/public-pool/tree/testnet5)
+- Image builds: [sandman21vs/testnet5-docker](https://github.com/sandman21vs/testnet5-docker)

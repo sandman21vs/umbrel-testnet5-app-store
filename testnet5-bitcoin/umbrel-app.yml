@@ -1,0 +1,33 @@
+manifestVersion: 1
+id: testnet5-bitcoin
+category: bitcoin
+icon: https://raw.githubusercontent.com/sandman21vs/umbrel-testnet5-app-store/main/icons/bitcoin.svg
+name: Bitcoin Testnet5
+version: "ee50560"
+tagline: Run a Bitcoin Testnet5 (BIP 95) node
+description: >-
+  Runs a Bitcoin Core node on Testnet5, the new Bitcoin test network proposed in BIP 95. It runs next to your
+  regular Bitcoin node app and does not touch it.
+
+
+  Testnet5 has no public release of Bitcoin Core yet, so this app runs Bitcoin Core built from the open pull request
+  bitcoin/bitcoin#35861. It is experimental software for a test network: the BIP is still a draft, parameters can
+  change, and Testnet5 coins have no value.
+
+
+  The app page shows sync status and the RPC details you need to connect a wallet such as Sparrow or the
+  Testnet5 Public Pool app.
+developer: Bitcoin Core contributors
+website: https://github.com/bitcoin/bips/blob/master/bip-0095.md
+dependencies: []
+repo: https://github.com/sandman21vs/testnet5-docker
+support: https://github.com/sandman21vs/umbrel-testnet5-app-store/issues
+port: 18350
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+releaseNotes: >-
+  First release: Bitcoin Core at commit ee50560 of bitcoin/bitcoin#35861.
+submitter: sandman21vs
+submission: https://github.com/sandman21vs/umbrel-testnet5-app-store

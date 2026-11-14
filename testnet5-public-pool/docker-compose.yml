@@ -1,0 +1,51 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: testnet5-public-pool_proxy_1
+      APP_PORT: 80
+      PROXY_AUTH_WHITELIST: "/api/*"
+
+  web:
+    image: ghcr.io/benjamin-wilson/public-pool-ui:5f730f4@sha256:c1eaae042ee179eca87b273c04c54c8b1fba5ceb63a03411a21ec8ac6875be3d
+    restart: on-failure
+    stop_grace_period: 30s
+    environment:
+      - DOMAIN=$DEVICE_DOMAIN_NAME
+      # Intentionally empty so the UI uses same-origin /api routes via Umbrel's proxy.
+      - PUBLIC_POOL_API_URL=
+      - PUBLIC_POOL_STRATUM_URL=${DEVICE_DOMAIN_NAME}:2028
+
+  server:
+    image: ghcr.io/sandman21vs/public-pool-testnet5:d5d8e77@sha256:PUBLIC_POOL_DIGEST
+    restart: on-failure
+    stop_grace_period: 30s
+    ports:
+      - "2028:2028/tcp"
+    volumes:
+      - "${APP_DATA_DIR}/data/database:/public-pool/DB"
+    environment:
+      - NODE_ENV=production
+      - BITCOIN_RPC_URL=http://${APP_TESTNET5_BITCOIN_NODE_HOST}
+      - BITCOIN_RPC_USER=${APP_TESTNET5_BITCOIN_RPC_USER}
+      - BITCOIN_RPC_PASSWORD=${APP_TESTNET5_BITCOIN_RPC_PASS}
+      - BITCOIN_RPC_PORT=${APP_TESTNET5_BITCOIN_RPC_PORT}
+      - BITCOIN_RPC_TIMEOUT=10000
+      - API_PORT=2029
+      - STRATUM_PORT=2028
+      # Testnet5 uses the testnet address format
+      - NETWORK=testnet
+      - API_SECURE=false
+      - ENABLE_SOLO=true
+      - ENABLE_PROXY=false
+      - POOL_IDENTIFIER="Public Pool Testnet5 on Umbrel"
+
+  proxy:
+    image: nginx:1.25.3@sha256:4c0fdaa8b6341bfdeca5f18f7837462c80cff90527ee35ef185571e1c327beac
+    volumes:
+      - ${APP_DATA_DIR}/data/proxy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - web
+      - server
+    restart: on-failure

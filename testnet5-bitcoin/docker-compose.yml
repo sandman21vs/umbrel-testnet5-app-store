@@ -1,0 +1,47 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: testnet5-bitcoin_ui_1
+      APP_PORT: 3000
+
+  bitcoind:
+    image: ghcr.io/sandman21vs/bitcoind-testnet5:ee50560@sha256:BITCOIND_DIGEST
+    user: "1000:1000"
+    restart: on-failure
+    stop_grace_period: 5m
+    ports:
+      - "${APP_TESTNET5_BITCOIN_RPC_PORT}:${APP_TESTNET5_BITCOIN_RPC_PORT}"
+      - "${APP_TESTNET5_BITCOIN_P2P_PORT}:${APP_TESTNET5_BITCOIN_P2P_PORT}"
+    volumes:
+      - ${APP_DATA_DIR}/data/bitcoin:/data
+    # The image entrypoint is: bitcoind -testnet5 -datadir=/data -printtoconsole
+    command:
+      - -server=1
+      - -txindex=1
+      - -rpcbind=0.0.0.0
+      - -rpcport=${APP_TESTNET5_BITCOIN_RPC_PORT}
+      - -rpcallowip=${NETWORK_IP}/16
+      - -rpcallowip=127.0.0.1
+      - -rpcuser=${APP_TESTNET5_BITCOIN_RPC_USER}
+      - -rpcpassword=${APP_TESTNET5_BITCOIN_RPC_PASS}
+      - -port=${APP_TESTNET5_BITCOIN_P2P_PORT}
+      - -zmqpubrawblock=tcp://0.0.0.0:${APP_TESTNET5_BITCOIN_ZMQ_RAWBLOCK_PORT}
+      # Testnet5 has no DNS seeds yet
+      - -addnode=lapis.erisian.com.au:18353
+
+  ui:
+    image: node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+    user: "1000:1000"
+    restart: on-failure
+    command: ["node", "/ui/server.js"]
+    volumes:
+      - ${APP_DATA_DIR}/data/ui:/ui:ro
+    environment:
+      RPC_HOST: "${APP_TESTNET5_BITCOIN_NODE_HOST}"
+      RPC_PORT: "${APP_TESTNET5_BITCOIN_RPC_PORT}"
+      RPC_USER: "${APP_TESTNET5_BITCOIN_RPC_USER}"
+      RPC_PASS: "${APP_TESTNET5_BITCOIN_RPC_PASS}"
+      P2P_PORT: "${APP_TESTNET5_BITCOIN_P2P_PORT}"
+      DEVICE_DOMAIN_NAME: "${DEVICE_DOMAIN_NAME}"

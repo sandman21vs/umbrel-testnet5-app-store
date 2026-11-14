@@ -1,0 +1,35 @@
+manifestVersion: 1
+id: testnet5-public-pool
+category: bitcoin
+icon: https://raw.githubusercontent.com/sandman21vs/umbrel-testnet5-app-store/main/icons/public-pool.svg
+name: Public Pool Testnet5
+version: "d5d8e77"
+tagline: Solo mine Bitcoin Testnet5 with your own node
+description: >-
+  Public Pool is an open-source solo mining pool. This app runs it against your Bitcoin Testnet5 node, so you can
+  point a Bitaxe, NerdQAxe or any other miner at your Umbrel and mine Testnet5 blocks. It runs next to the regular
+  Public Pool app and does not touch it.
+
+
+  It uses a patched Public Pool: Testnet5 enforces BIP 54 from the first block, which requires the coinbase
+  transaction to carry a specific lock time and sequence. Blocks built by the unpatched pool would be rejected.
+
+
+  To mine, point your hardware at port 2028 of your Umbrel and use a Testnet5 address (it starts with tb1) as the
+  stratum user. Testnet5 is experimental and its coins have no value. Block rewards can only be spent after 100
+  confirmations.
+developer: Benjamin Wilson
+website: https://web.public-pool.io/#/
+dependencies:
+  - testnet5-bitcoin
+repo: https://github.com/sandman21vs/public-pool
+support: https://github.com/sandman21vs/umbrel-testnet5-app-store/issues
+port: 2029
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+releaseNotes: >-
+  First release: Public Pool with a BIP 54 compliant coinbase.
+submitter: sandman21vs
+submission: https://github.com/sandman21vs/umbrel-testnet5-app-store
