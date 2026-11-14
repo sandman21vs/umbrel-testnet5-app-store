@@ -53,6 +53,9 @@ services:
       MEMPOOL_CACHE_DIR: "/backend/cache"
       MEMPOOL_CLEAR_PROTECTION_MINUTES: "20"
       MEMPOOL_STDOUT_LOG_MIN_PRIORITY: "info"
+      # Pool list with Testnet5 miners added on top of mempool's own list
+      MEMPOOL_POOLS_JSON_URL: "https://raw.githubusercontent.com/sandman21vs/mining-pools/testnet5/pools-v2.json"
+      MEMPOOL_POOLS_JSON_TREE_URL: "https://api.github.com/repos/sandman21vs/mining-pools/git/trees/testnet5"
       NODE_OPTIONS: "--max-old-space-size=1024"
 
   mariadb:
