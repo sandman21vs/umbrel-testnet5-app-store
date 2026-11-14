@@ -3,7 +3,7 @@ id: testnet5-public-pool
 category: bitcoin
 icon: https://raw.githubusercontent.com/sandman21vs/umbrel-testnet5-app-store/main/icons/public-pool.svg
 name: Public Pool Testnet5
-version: "d5d8e77"
+version: "7503fe8"
 tagline: Solo mine Bitcoin Testnet5 with your own node
 description: >-
   Public Pool is an open-source solo mining pool. This app runs it against your Bitcoin Testnet5 node, so you can

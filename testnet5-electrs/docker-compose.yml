@@ -1,0 +1,43 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: testnet5-electrs_ui_1
+      APP_PORT: 3000
+
+  electrs:
+    image: getumbrel/electrs:v0.12.0@sha256:83cb57d7b23f553b3bb858f47e784018a723993777508f2299dc07c2fccb9db0
+    user: "1000:1000"
+    restart: always
+    # Electrs refuses RPC credentials from the environment or the command line, so they are written to a
+    # private file it reads as a cookie ("user:password") before electrs starts.
+    entrypoint: ["sh", "-c", "umask 077 && printf '%s:%s' \"$$RPC_USER\" \"$$RPC_PASS\" > /data/.rpc-auth && exec electrs"]
+    environment:
+      RPC_USER: "${APP_TESTNET5_BITCOIN_RPC_USER}"
+      RPC_PASS: "${APP_TESTNET5_BITCOIN_RPC_PASS}"
+      ELECTRS_LOG_FILTERS: "INFO"
+      # Electrs has no Testnet5 option. The network setting only picks default ports and folder names, all set
+      # explicitly here; the chain itself, genesis block included, comes from the Testnet5 node.
+      ELECTRS_NETWORK: "testnet4"
+      ELECTRS_DAEMON_RPC_ADDR: "${APP_TESTNET5_BITCOIN_NODE_HOST}:${APP_TESTNET5_BITCOIN_RPC_PORT}"
+      ELECTRS_COOKIE_FILE: "/data/.rpc-auth"
+      ELECTRS_ELECTRUM_RPC_ADDR: "0.0.0.0:50051"
+      ELECTRS_SERVER_BANNER: "Electrs Testnet5 on Umbrel"
+      ELECTRS_DB_DIR: "/data/db"
+    volumes:
+      - "${APP_DATA_DIR}/data/electrs:/data"
+    ports:
+      - "50051:50051"
+
+  ui:
+    image: node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+    user: "1000:1000"
+    restart: on-failure
+    command: ["node", "/ui/server.js"]
+    volumes:
+      - ${APP_DATA_DIR}/data/ui:/ui:ro
+    environment:
+      ELECTRS_HOST: "testnet5-electrs_electrs_1"
+      ELECTRS_PORT: "50051"
+      DEVICE_DOMAIN_NAME: "${DEVICE_DOMAIN_NAME}"

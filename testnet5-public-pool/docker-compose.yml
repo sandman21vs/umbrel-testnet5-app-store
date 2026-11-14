@@ -18,7 +18,7 @@ services:
       - PUBLIC_POOL_STRATUM_URL=${DEVICE_DOMAIN_NAME}:2028
 
   server:
-    image: ghcr.io/sandman21vs/public-pool-testnet5:d5d8e77@sha256:PUBLIC_POOL_DIGEST
+    image: ghcr.io/sandman21vs/public-pool-testnet5:7503fe8@sha256:d408891d54048d2c2f23d985d84ddfd5d4e399792c7183dc5f3c0a23b86bc928
     restart: on-failure
     stop_grace_period: 30s
     ports:

@@ -1,0 +1,33 @@
+manifestVersion: 1
+id: testnet5-electrs
+category: bitcoin
+name: Electrs Testnet5
+icon: https://raw.githubusercontent.com/sandman21vs/umbrel-testnet5-app-store/main/icons/electrs.svg
+version: "0.12.0"
+tagline: Electrum server for your Bitcoin Testnet5 node
+description: >-
+  Runs Electrs, the Electrum server by Roman Zeyde, against your Bitcoin Testnet5 node, so Electrum-compatible
+  wallets can follow Testnet5 balances and transactions through your own Umbrel. It runs next to the regular Electrs
+  app and does not touch it.
+
+
+  This is the unmodified Electrs 0.12 image from Umbrel. Electrs 0.12 reads the chain from Bitcoin Core's REST
+  interface and takes the genesis block from the node, so it works on Testnet5 without changes.
+
+
+  Wallets connect on port 50051 without TLS. Testnet5 is experimental and its coins have no value.
+developer: Roman Zeyde
+website: https://github.com/romanz/electrs
+dependencies:
+  - testnet5-bitcoin
+repo: https://github.com/romanz/electrs
+support: https://github.com/sandman21vs/umbrel-testnet5-app-store/issues
+port: 50052
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+releaseNotes: >-
+  First release: Electrs 0.12.0.
+submitter: sandman21vs
+submission: https://github.com/sandman21vs/umbrel-testnet5-app-store

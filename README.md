@@ -14,14 +14,15 @@ was mined on 14 November 2026.
 | App | What it does |
 |---|---|
 | **Bitcoin Testnet5** | Bitcoin Core on Testnet5, built from [bitcoin/bitcoin#35861](https://github.com/bitcoin/bitcoin/pull/35861). Shows sync status and RPC connection details. |
-| **Public Pool Testnet5** | Solo mining pool for your own node, with the coinbase changes [BIP 54](https://github.com/bitcoin/bips/blob/master/bip-0054.md) requires on Testnet5. |
+| **Public Pool Testnet5** | Solo mining pool for your own node, with the coinbase changes [BIP 54](https://github.com/bitcoin/bips/blob/master/bip-0054.md) requires on Testnet5. It also declares BIP 54 support when asking the node for work, which Bitcoin Core requires on Testnet5. |
+| **Electrs Testnet5** | Electrum server for wallets. The unmodified Electrs 0.12 image from Umbrel, which reads the chain, genesis block included, from the node. |
 
 ## Install
 
 1. In umbrelOS, open the **App Store**, click the **⋯** menu in the top right, and choose **Community App Stores**.
 2. Paste `https://github.com/sandman21vs/umbrel-testnet5-app-store` and click **Add**.
 3. Open the **Testnet5** store and install **Bitcoin Testnet5**. Wait until its page says **Synced**; the chain is small, so this takes minutes.
-4. Install **Public Pool Testnet5**.
+4. Install **Public Pool Testnet5** to mine, and **Electrs Testnet5** if you want to connect Electrum wallets.
 
 ## Mine
 
@@ -40,8 +41,12 @@ A block reward can be spent only after 100 more blocks are mined on top of it.
 
 Testnet5 uses the same address format as the older testnets, but a wallet has to know the network to connect to it.
 [This Sparrow fork](https://github.com/sandman21vs/sparrow/tree/testnet5) adds Testnet5: start it with `-n testnet5`
-and, under **Settings > Server > Bitcoin Core**, enter the host, port 18352, user and password shown on the
-**Bitcoin Testnet5** app page.
+and either:
+
+- under **Settings > Server > Private Electrum**, enter your Umbrel's address and port `50051` with SSL off
+  (needs **Electrs Testnet5**), or
+- under **Settings > Server > Bitcoin Core**, enter the host, port `18352`, user and password shown on the
+  **Bitcoin Testnet5** app page.
 
 ## Ports
 
@@ -50,9 +55,12 @@ and, under **Settings > Server > Bitcoin Core**, enter the host, port 18352, use
 | 18352 | Bitcoin Core RPC |
 | 18353 | Bitcoin Core P2P |
 | 2028 | Stratum (mining) |
+| 2029 | Public Pool web page |
+| 50051 | Electrum server |
 
 ## Sources
 
 - Bitcoin Core: [sandman21vs/bitcoin, branch testnet5](https://github.com/sandman21vs/bitcoin/tree/testnet5), the unmodified pull request commit
 - Public Pool: [sandman21vs/public-pool, branch testnet5](https://github.com/sandman21vs/public-pool/tree/testnet5)
 - Image builds: [sandman21vs/testnet5-docker](https://github.com/sandman21vs/testnet5-docker)
+- Electrs: [getumbrel/electrs](https://hub.docker.com/r/getumbrel/electrs) 0.12.0, unmodified

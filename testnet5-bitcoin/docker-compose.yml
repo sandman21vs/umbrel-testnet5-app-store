@@ -7,7 +7,7 @@ services:
       APP_PORT: 3000
 
   bitcoind:
-    image: ghcr.io/sandman21vs/bitcoind-testnet5:ee50560@sha256:BITCOIND_DIGEST
+    image: ghcr.io/sandman21vs/bitcoind-testnet5:ee50560@sha256:3b05fde0cf93a2d6f1951ca13b5511ecf07cf61c81b01097c0b790f3a920e299
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 5m
@@ -20,6 +20,8 @@ services:
     command:
       - -server=1
       - -txindex=1
+      # The REST interface is how the Testnet5 Electrs app reads blocks
+      - -rest=1
       - -rpcbind=0.0.0.0
       - -rpcport=${APP_TESTNET5_BITCOIN_RPC_PORT}
       - -rpcallowip=${NETWORK_IP}/16
