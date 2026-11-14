@@ -1,0 +1,31 @@
+manifestVersion: 1
+id: testnet5-mempool
+category: bitcoin
+name: Mempool Testnet5
+icon: https://raw.githubusercontent.com/sandman21vs/umbrel-testnet5-app-store/main/icons/mempool.svg
+version: "806b2ca"
+tagline: Block explorer for Bitcoin Testnet5
+description: >-
+  Mempool is the block explorer and mempool visualizer behind mempool.space. This app runs it against your own
+  Bitcoin Testnet5 node and Electrs Testnet5 server, so you can browse Testnet5 blocks, transactions, addresses,
+  fees and mining pools from your Umbrel. It runs next to the regular Mempool app and does not touch it.
+
+
+  It uses a fork of mempool that adds Testnet5 as a network of its own, next to Testnet4. Testnet5 is experimental
+  and its coins have no value.
+developer: mempool
+website: https://mempool.space
+dependencies:
+  - testnet5-bitcoin
+  - testnet5-electrs
+repo: https://github.com/sandman21vs/mempool/tree/testnet5
+support: https://github.com/sandman21vs/umbrel-testnet5-app-store/issues
+port: 3066
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+releaseNotes: >-
+  First release: mempool with Testnet5 support.
+submitter: sandman21vs
+submission: https://github.com/sandman21vs/umbrel-testnet5-app-store

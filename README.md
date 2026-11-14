@@ -16,6 +16,7 @@ was mined on 14 November 2026.
 | **Bitcoin Testnet5** | Bitcoin Core on Testnet5, built from [bitcoin/bitcoin#35861](https://github.com/bitcoin/bitcoin/pull/35861). Shows sync status and RPC connection details. |
 | **Public Pool Testnet5** | Solo mining pool for your own node, with the coinbase changes [BIP 54](https://github.com/bitcoin/bips/blob/master/bip-0054.md) requires on Testnet5. It also declares BIP 54 support when asking the node for work, which Bitcoin Core requires on Testnet5. |
 | **Electrs Testnet5** | Electrum server for wallets. The unmodified Electrs 0.12 image from Umbrel, which reads the chain, genesis block included, from the node. |
+| **Mempool Testnet5** | Block explorer and mempool visualizer, from [a mempool fork](https://github.com/sandman21vs/mempool/tree/testnet5) that adds Testnet5 as a network of its own. Needs Electrs Testnet5. |
 
 ## Install
 
@@ -23,6 +24,7 @@ was mined on 14 November 2026.
 2. Paste `https://github.com/sandman21vs/umbrel-testnet5-app-store` and click **Add**.
 3. Open the **Testnet5** store and install **Bitcoin Testnet5**. Wait until its page says **Synced**; the chain is small, so this takes minutes.
 4. Install **Public Pool Testnet5** to mine, and **Electrs Testnet5** if you want to connect Electrum wallets.
+5. Install **Mempool Testnet5** for a block explorer (it needs **Electrs Testnet5**).
 
 ## Mine
 
@@ -57,10 +59,12 @@ and either:
 | 2028 | Stratum (mining) |
 | 2029 | Public Pool web page |
 | 50051 | Electrum server |
+| 3066 | Mempool explorer (through the Umbrel app page) |
 
 ## Sources
 
 - Bitcoin Core: [sandman21vs/bitcoin, branch testnet5](https://github.com/sandman21vs/bitcoin/tree/testnet5), the unmodified pull request commit
 - Public Pool: [sandman21vs/public-pool, branch testnet5](https://github.com/sandman21vs/public-pool/tree/testnet5)
 - Image builds: [sandman21vs/testnet5-docker](https://github.com/sandman21vs/testnet5-docker)
+- Mempool: [sandman21vs/mempool, branch testnet5](https://github.com/sandman21vs/mempool/tree/testnet5)
 - Electrs: [getumbrel/electrs](https://hub.docker.com/r/getumbrel/electrs) 0.12.0, unmodified
