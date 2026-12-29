@@ -17,6 +17,7 @@ was mined on 14 November 2026.
 | **Public Pool Testnet5** | Solo mining pool for your own node, with the coinbase changes [BIP 54](https://github.com/bitcoin/bips/blob/master/bip-0054.md) requires on Testnet5. It also declares BIP 54 support when asking the node for work, which Bitcoin Core requires on Testnet5. |
 | **Electrs Testnet5** | Electrum server for wallets. The unmodified Electrs 0.12 image from Umbrel, which reads the chain, genesis block included, from the node. |
 | **Mempool Testnet5** | Block explorer and mempool visualizer, from [a mempool fork](https://github.com/sandman21vs/mempool/tree/testnet5) that adds Testnet5 as a network of its own. Needs Electrs Testnet5. |
+| **Backup Station** | Not related to Testnet5: encrypted, scheduled backups of your servers (Immich, Nextcloud or any folder), kept on your Umbrel. From [sandman21vs/backup-station](https://github.com/sandman21vs/backup-station). |
 
 ## Install
 
@@ -60,6 +61,7 @@ and either:
 | 2029 | Public Pool web page |
 | 50051 | Electrum server |
 | 3066 | Mempool explorer (through the Umbrel app page) |
+| 8050 | Backup Station web page (through the Umbrel app page) |
 
 ## Sources
 

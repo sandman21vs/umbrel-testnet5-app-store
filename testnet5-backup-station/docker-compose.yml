@@ -1,0 +1,18 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: testnet5-backup-station_web_1
+      APP_PORT: 3000
+
+  web:
+    image: ghcr.io/sandman21vs/backup-station:0.1.0@sha256:6410fc8c4561ac08f65799d9f5f7126e6ec81f5444e0afcdd5bc064636e88d2a
+    user: "1000:1000"
+    init: true
+    restart: on-failure
+    environment:
+      PASSWORD: "${APP_PASSWORD}"
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/data
+      - ${APP_DATA_DIR}/data/repos:/repos

@@ -1,0 +1,47 @@
+manifestVersion: "2.0"
+id: testnet5-backup-station
+storage:
+  dataRoot: data
+folderAccess:
+  - id: files
+    name: Files to back up
+    note: >-
+      Only needed to copy files from this Umbrel to one of your servers. Choose the folder to protect. Access is
+      read-only.
+    mounts:
+      - service: web
+        targetPath: /umbrel-files
+        readOnly: true
+category: files
+name: Backup Station
+icon: https://raw.githubusercontent.com/sandman21vs/umbrel-testnet5-app-store/main/icons/backup-station.svg
+version: "0.1.0"
+tagline: Encrypted backups of your servers, kept on your Umbrel
+description: >-
+  Copies folders from your other servers to your Umbrel on a schedule, encrypted and with every version kept. Only new
+  and changed files are sent after the first time. Browse any backup by date and download a file or a whole folder.
+
+
+  Nothing has to be installed on your servers: the app connects over SSH. It has ready-made choices for Immich and
+  Nextcloud, and can also copy files from your Umbrel to one of your servers.
+
+
+  Encryption is on by default. Save the backup password outside your Umbrel: without it, nobody can open the backups.
+
+
+  Uninstalling this app deletes the backups stored in it. Updating the app or umbrelOS keeps them.
+releaseNotes: ""
+developer: sandman21vs
+website: https://github.com/sandman21vs/backup-station
+dependencies: []
+repo: https://github.com/sandman21vs/backup-station
+support: https://github.com/sandman21vs/backup-station/issues
+port: 8050
+gallery: []
+path: ""
+defaultUsername: ""
+deterministicPassword: true
+backupIgnore:
+  - data/repos/*
+submitter: sandman21vs
+submission: https://github.com/sandman21vs/backup-station
