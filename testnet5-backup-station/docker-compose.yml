@@ -5,14 +5,20 @@ services:
     environment:
       APP_HOST: testnet5-backup-station_web_1
       APP_PORT: 3000
+      # These two check the keys made in the app, so programs can use them without the Umbrel sign-in
+      PROXY_AUTH_WHITELIST: "/api/v1/*,/mcp"
 
   web:
-    image: ghcr.io/sandman21vs/backup-station:0.1.0@sha256:6410fc8c4561ac08f65799d9f5f7126e6ec81f5444e0afcdd5bc064636e88d2a
+    image: ghcr.io/sandman21vs/backup-station:0.2.0@sha256:cea8e2c1ef3871990385fce0b612e168a0cdad2e9ed18d5452bd1c781683fac9
     user: "1000:1000"
     init: true
     restart: on-failure
+    # The same value twice forbids swap, so a password kept only in memory never reaches the disk
+    mem_limit: 2g
+    memswap_limit: 2g
     environment:
       PASSWORD: "${APP_PASSWORD}"
+      APP_URL: "http://${DEVICE_DOMAIN_NAME}:8050"
     volumes:
       - ${APP_DATA_DIR}/data/config:/data
       - ${APP_DATA_DIR}/data/repos:/repos

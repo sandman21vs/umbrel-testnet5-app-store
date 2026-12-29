@@ -15,7 +15,7 @@ folderAccess:
 category: files
 name: Backup Station
 icon: https://raw.githubusercontent.com/sandman21vs/umbrel-testnet5-app-store/main/icons/backup-station.svg
-version: "0.1.0"
+version: "0.2.0"
 tagline: Encrypted backups of your servers, kept on your Umbrel
 description: >-
   Copies folders from your other servers to your Umbrel on a schedule, encrypted and with every version kept. Only new
@@ -26,11 +26,22 @@ description: >-
   Nextcloud, and can also copy files from your Umbrel to one of your servers.
 
 
-  Encryption is on by default. Save the backup password outside your Umbrel: without it, nobody can open the backups.
+  Encryption is on by default, and you choose where the password is kept, so a stolen Umbrel does not mean stolen photos.
+  Save the password outside your Umbrel: without it, nobody can open the backups.
+
+
+  Telegram can tell you when a backup is ready or needs you.
 
 
   Uninstalling this app deletes the backups stored in it. Updating the app or umbrelOS keeps them.
-releaseNotes: ""
+releaseNotes: >-
+  Choose where the backup password is kept: on your Umbrel, only in memory, or on another server.
+
+
+  Telegram alerts when a backup is ready, fails, or a server goes away.
+
+
+  Step-by-step setup, a new look, and an API with an MCP server for AI assistants.
 developer: sandman21vs
 website: https://github.com/sandman21vs/backup-station
 dependencies: []
