@@ -9,7 +9,7 @@ services:
       PROXY_AUTH_WHITELIST: "/api/v1/*,/mcp"
 
   web:
-    image: ghcr.io/sandman21vs/backup-station:0.2.1@sha256:59846f9db44acbbb5cd914abb2a66ab16c43d5f00aca79e1785a9986168235ae
+    image: ghcr.io/sandman21vs/backup-station:0.2.2@sha256:dd6d75d07de813a628f13f3be5a1c4c673b6938499cb42a3b238efd0513cce7d
     user: "1000:1000"
     init: true
     restart: on-failure
