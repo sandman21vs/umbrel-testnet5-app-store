@@ -15,7 +15,7 @@ folderAccess:
 category: files
 name: Backup Station
 icon: https://raw.githubusercontent.com/sandman21vs/umbrel-testnet5-app-store/main/icons/backup-station.svg
-version: "0.2.0"
+version: "0.2.1"
 tagline: Encrypted backups of your servers, kept on your Umbrel
 description: >-
   Copies folders from your other servers to your Umbrel on a schedule, encrypted and with every version kept. Only new
@@ -35,6 +35,10 @@ description: >-
 
   Uninstalling this app deletes the backups stored in it. Updating the app or umbrelOS keeps them.
 releaseNotes: >-
+  You now choose the password of the app when you open it for the first time, and can change it later. If you are updating, the
+  app asks for a new password once. Your backups stay as they are.
+
+
   Choose where the backup password is kept: on your Umbrel, only in memory, or on another server.
 
 
@@ -51,7 +55,7 @@ port: 8050
 gallery: []
 path: ""
 defaultUsername: ""
-deterministicPassword: true
+deterministicPassword: false
 backupIgnore:
   - data/repos/*
 submitter: sandman21vs

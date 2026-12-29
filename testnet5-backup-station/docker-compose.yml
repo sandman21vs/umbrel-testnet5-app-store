@@ -9,7 +9,7 @@ services:
       PROXY_AUTH_WHITELIST: "/api/v1/*,/mcp"
 
   web:
-    image: ghcr.io/sandman21vs/backup-station:0.2.0@sha256:cea8e2c1ef3871990385fce0b612e168a0cdad2e9ed18d5452bd1c781683fac9
+    image: ghcr.io/sandman21vs/backup-station:0.2.1@sha256:59846f9db44acbbb5cd914abb2a66ab16c43d5f00aca79e1785a9986168235ae
     user: "1000:1000"
     init: true
     restart: on-failure
@@ -17,7 +17,6 @@ services:
     mem_limit: 2g
     memswap_limit: 2g
     environment:
-      PASSWORD: "${APP_PASSWORD}"
       APP_URL: "http://${DEVICE_DOMAIN_NAME}:8050"
     volumes:
       - ${APP_DATA_DIR}/data/config:/data
